@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout sync repo
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v5
 
       - name: 📥 Checkout Zotero2Readwise fork
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v5
         with:
           repository: bjg83/Zotero2Readwise
           path: Zotero2Readwise
@@ -50,11 +50,11 @@ jobs:
 
       - name: ⬆️ Upload failed Zotero items
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: failed-zotero-items
           path: artifacts/failed_zotero_items.json
-          if-no-files-found: warn
+          if-no-files-found: ignore
           retention-days: 30
 
       - name: 💾 Save library version for next run
